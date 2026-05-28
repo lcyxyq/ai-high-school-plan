@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI高中 · 商业计划书</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a28;
+  --fg: #e8e8f0;
+  --fg2: #a0a0b8;
+  --accent: #6c5ce7;
+  --accent2: #a29bfe;
+  --accent3: #00cec9;
+  --red: #ff6b6b;
+  --green: #00b894;
+  --yellow: #fdcb6e;
+  --orange: #e17055;
+  --blue: #74b9ff;
+  --border: #2a2a3a;
+  --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.7;
+  font-size: 15px;
+}
+a { color: var(--accent2); text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+nav .container {
+  display: flex; align-items: center; gap: 6px; padding: 10px 24px;
+  overflow-x: auto; scrollbar-width: none;
+}
+nav .container::-webkit-scrollbar { display: none; }
+nav a {
+  color: var(--fg2); font-size: 13px; padding: 6px 12px;
+  border-radius: 20px; white-space: nowrap; transition: all 0.2s;
+}
+nav a:hover, nav a.active { color: #fff; background: var(--accent); }
+
+/* Hero */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, rgba(108,92,231,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(0,206,201,0.08) 0%, transparent 50%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c5ce7' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block; padding: 6px 18px; border-radius: 20px;
+  background: rgba(108,92,231,0.15); border: 1px solid rgba(108,92,231,0.3);
+  color: var(--accent2); font-size: 13px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800;
+  line-height: 1.15; margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff 0%, #a29bfe 50%, #00cec9 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p { font-size: 1.2rem; color: var(--fg2); max-width: 600px; margin: 0 auto 36px; }
+.hero-stats {
+  display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-stat .label { font-size: 12px; color: var(--fg2); margin-top: 2px; }
+
+/* Sections */
+section { padding: 80px 0; }
+section:nth-child(even) { background: var(--bg2); }
+.section-tag {
+  display: inline-block; padding: 4px 14px; border-radius: 16px;
+  font-size: 12px; font-weight: 600; margin-bottom: 12px;
+  background: rgba(108,92,231,0.12); color: var(--accent2);
+}
+.section-title {
+  font-size: 2rem; font-weight: 700; margin-bottom: 8px;
+}
+.section-subtitle { color: var(--fg2); margin-bottom: 40px; max-width: 700px; }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 20px; }
+.card {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; transition: all 0.2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.card p { color: var(--fg2); font-size: 0.9rem; line-height: 1.6; }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 20px 0; border-radius: var(--radius); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { background: var(--bg3); color: var(--accent2); font-weight: 600; text-align: left; padding: 12px 16px; border-bottom: 2px solid var(--border); }
+td { padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--fg2); }
+tr:hover td { background: rgba(108,92,231,0.05); }
+
+/* Tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.tag-green { background: rgba(0,184,148,0.15); color: var(--green); }
+.tag-red { background: rgba(255,107,107,0.15); color: var(--red); }
+.tag-yellow { background: rgba(253,203,110,0.15); color: var(--yellow); }
+.tag-blue { background: rgba(116,185,255,0.15); color: var(--blue); }
+.tag-purple { background: rgba(108,92,231,0.15); color: var(--accent2); }
+.tag-orange { background: rgba(225,112,85,0.15); color: var(--orange); }
+
+/* Stars */
+.stars { color: var(--yellow); letter-spacing: 1px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 32px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px;
+  border-radius: 50%; border: 2px solid var(--accent); background: var(--bg);
+}
+.timeline-item h4 { font-weight: 600; margin-bottom: 4px; }
+.timeline-item p { color: var(--fg2); font-size: 0.9rem; }
+
+/* Architecture */
+.arch-box {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; margin: 12px 0;
+}
+.arch-box h4 { color: var(--accent2); font-size: 0.9rem; margin-bottom: 8px; }
+.arch-layer {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; margin: 8px 0;
+}
+.arch-layer-title {
+  font-weight: 600; font-size: 0.85rem; color: var(--accent3); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.arch-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.arch-item {
+  background: rgba(108,92,231,0.1); border: 1px solid rgba(108,92,231,0.2);
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; color: var(--fg2);
+}
+
+/* Funnel */
+.funnel { max-width: 600px; margin: 20px auto; }
+.funnel-step {
+  display: flex; align-items: center; margin: 6px auto; position: relative;
+  border-radius: 8px; overflow: hidden;
+}
+.funnel-bar {
+  height: 40px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-weight: 600; font-size: 13px;
+  transition: width 0.5s;
+}
+.funnel-label { margin-left: 12px; font-size: 13px; color: var(--fg2); white-space: nowrap; }
+
+/* Go/No-Go */
+.decision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+.decision-card {
+  background: var(--bg3); border-radius: var(--radius); padding: 20px;
+  border-left: 4px solid var(--accent);
+}
+.decision-card h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.decision-card .when { color: var(--fg2); font-size: 0.8rem; margin-bottom: 8px; }
+.decision-card .question { font-weight: 600; color: var(--accent3); }
+
+/* Sprint timeline visual */
+.sprint-timeline {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin: 24px 0;
+}
+.sprint-card {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; text-align: center;
+}
+.sprint-card .week { font-size: 11px; color: var(--accent2); margin-bottom: 6px; }
+.sprint-card .name { font-weight: 700; margin-bottom: 6px; }
+.sprint-card .desc { font-size: 12px; color: var(--fg2); line-height: 1.5; }
+.sprint-card .cost {
+  display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 10px;
+  background: rgba(0,206,201,0.12); color: var(--accent3); font-size: 12px; font-weight: 600;
+}
+
+/* Highlight boxes */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(0,206,201,0.05));
+  border: 1px solid rgba(108,92,231,0.2); border-radius: var(--radius);
+  padding: 24px; margin: 24px 0;
+}
+.highlight-box h4 { color: var(--accent2); margin-bottom: 8px; }
+.highlight-box p { color: var(--fg2); font-size: 0.9rem; }
+
+/* Warning box */
+.warn-box {
+  background: rgba(255,107,107,0.06); border: 1px solid rgba(255,107,107,0.2);
+  border-radius: var(--radius); padding: 20px; margin: 20px 0;
+}
+.warn-box h4 { color: var(--red); margin-bottom: 8px; }
+
+/* Two columns */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 768px) {
+  .two-col { grid-template-columns: 1fr; }
+  .sprint-timeline { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 20px; }
+}
+
+/* Quote */
+.quote {
+  border-left: 3px solid var(--accent); padding-left: 16px;
+  font-size: 1.1rem; font-style: italic; color: var(--fg2);
+  margin: 24px 0;
+}
+
+/* Metric row */
+.metrics-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.metric {
+  flex: 1; min-width: 140px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; text-align: center;
+}
+.metric .value {
+  font-size: 1.6rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.metric .label { font-size: 12px; color: var(--fg2); margin-top: 4px; }
+
+/* Footer */
+footer {
+  padding: 40px 0; text-align: center; color: var(--fg2); font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+/* Print */
+@media print {
+  nav { display: none; }
+  .hero { min-height: auto; padding: 60px 0; }
+  section { padding: 40px 0; }
+  body { background: #fff; color: #222; }
+  .card, .arch-box, .arch-layer, .metric, .decision-card, .sprint-card {
+    background: #f8f8f8; border-color: #ddd;
+  }
+  table { font-size: 12px; }
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease-out both; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+<div class="container">
+  <a href="#hero" class="active">首页</a>
+  <a href="#vision">愿景</a>
+  <a href="#resource">资源</a>
+  <a href="#niche">利基</a>
+  <a href="#value">价值</a>
+  <a href="#product">产品</a>
+  <a href="#business">商业</a>
+  <a href="#mvp">验证</a>
+  <a href="#conversion">转化</a>
+  <a href="#roadmap">路线</a>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+<div class="hero-content">
+  <div class="hero-badge">商业计划书 · 2026</div>
+  <h1>AI高中的操作系统</h1>
+  <p>先验证，再复制——用办学工业化能力 + AI技术，交付可复制的个性化高中教育体系</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">15年</div><div class="label">办学经验</div></div>
+    <div class="hero-stat"><div class="num">8000+</div><div class="label">在校师生</div></div>
+    <div class="hero-stat"><div class="num">5000万</div><div class="label">资金储备</div></div>
+    <div class="hero-stat"><div class="num">12个</div><div class="label">AI产品模块</div></div>
+    <div class="hero-stat"><div class="num">41万</div><div class="label">MVP验证成本</div></div>
+  </div>
+</div>
+</section>
+
+<!-- Vision -->
+<section id="vision">
+<div class="container">
+  <div class="section-tag">核心愿景</div>
+  <h2 class="section-title">让每个学生拥有专属的学习路径</h2>
+  <p class="section-subtitle">不是另一所民办高中，而是一种全新的高中模式——AI承担知识传授，导师负责成长陪伴，15年办学基因保证可靠性。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>A 是手段：自适应高中样板校</h3>
+      <p>面向中考分流家庭，办一所AI驱动的个性化高中。用这所学校验证"AI辅助教学效率提升"模型，K-9体系提供首批生源。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>C 是终局：AI高中操作系统</h3>
+      <p>将样板校经验产品化，输出AI高中全套运营系统——课程+平台+审批SOP+运营手册。建一次系统，卖N次。杠杆率最高。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>飞轮效应</h3>
+      <p>样板校效果越好 → 办学方越信任 → 输出越多学校 → 更多家校受益 → 品牌越强 → 招生越容易。B2C解决"活下来"，B2B解决"规模化"。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:32px">
+    <h4>三阶段路线</h4>
+    <p><strong>0-18月</strong>：办一所自适应高中样板校，验证模型，积累数据<br>
+    <strong>18-36月</strong>：经验产品化，开始AI高中操作系统1.0输出<br>
+    <strong>36月+</strong>：规模化复制，可持续的集团化运营</p>
+  </div>
+</div>
+</section>
+
+<!-- Resource Audit -->
+<section id="resource">
+<div class="container">
+  <div class="section-tag">阶段01 · 资源盘点</div>
+  <h2 class="section-title">创始人资源全景</h2>
+  <p class="section-subtitle">最大优势：办学工业化能力独一无二——不是办过一所学校，是办过几十所。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>经验资源 <span class="tag tag-green">强</span></h3>
+      <p>15年K-9全周期办学，8000在校师生，已成功复制几十所学校，具备标准化复制经验。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>网络资源 <span class="tag tag-green">强</span></h3>
+      <p>教育系统人脉齐全，政府关系畅通，校长/同行圈子成熟，几十所学校体量暗示已有资金方关系。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>技能资源 <span class="tag tag-green">强</span></h3>
+      <p>IQ150、高考700分、工商管理博士+物理数学双学士。能快速理解AI技术逻辑并做出判断，技术落地需搭班子。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>关系资源 <span class="tag tag-blue">中强</span></h3>
+      <p>教育局副局长兼校长——审批环节的决定性优势。AI系统工程师老同学——可升级为合伙人。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📣</div>
+      <h3>渠道资源 <span class="tag tag-yellow">中</span></h3>
+      <p>公众号+视频号1万关注，20个家长群5000人。私域高信任度，但全部基于K-9，高中新赛道迁移率待验证。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h3>资金与时间 <span class="tag tag-green">宽裕</span></h3>
+      <p>5000万~1亿资金，3-5年时间窗口。K-9校区持续盈利提供现金流安全感。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>护城河公式</h4>
+    <p><strong>办学经验 + 审批通道 + 样板校实体 + AI系统 = 任何单一要素都有竞品，四者组合几乎不可能被快速复制。</strong></p>
+    <p style="margin-top:8px">全国同时具备"办过几十所学校 + 理解AI + 有审批通道"三个条件的人，可能不超过5个。</p>
+  </div>
+</div>
+</section>
+
+<!-- Niche -->
+<section id="niche">
+<div class="container">
+  <div class="section-tag">阶段02 · 利基定位</div>
+  <h2 class="section-title">三环合一 × 六维评分</h2>
+  <p class="section-subtitle">热爱 + 擅长 + 市场需要的交集，锁定最优利基。</p>
+
+  <div class="two-col">
+    <div>
+      <h3 style="margin-bottom:16px; color:var(--accent2)">三环分析</h3>
+      <div class="arch-box">
+        <h4>❤️ 热爱</h4>
+        <p>用系统化方式重新定义教育交付，追求极致效率和规模。15年持续办学——激情不在教书，在构建可复制的教育交付系统。</p>
+      </div>
+      <div class="arch-box">
+        <h4>💪 擅长</h4>
+        <p>办学工业化——将"办一所学校"变成可复制的工业流程。99%教育创业者能办1所学校，不到1%能标准化复制几十所。</p>
+      </div>
+      <div class="arch-box">
+        <h4>🌍 市场需要</h4>
+        <p>中考分流焦虑（★★★★★）+ 优质师资稀缺（★★★★★）+ 个性化教育需求（★★★★☆）。核心：在师资不足的地区，以更低成本交付更高质量的个性化高中教育。</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px; color:var(--accent2)">六维评分</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>权重</th><th>A自适应</th><th>B加速</th><th>C系统</th></tr></thead>
+          <tbody>
+            <tr><td>市场规模</td><td>×2</td><td>5</td><td>2</td><td>4</td></tr>
+            <tr><td>竞争可应对</td><td>×1.5</td><td>4</td><td>3</td><td>5</td></tr>
+            <tr><td>现有资源利用</td><td>×2</td><td>5</td><td>3</td><td>5</td></tr>
+            <tr><td>付费意愿清晰</td><td>×1.5</td><td>5</td><td>3</td><td>4</td></tr>
+            <tr><td>一人可掌控</td><td>×1.5</td><td>4</td><td>3</td><td>5</td></tr>
+            <tr><td>护城河深度</td><td>×2</td><td>4</td><td>3</td><td>5</td></tr>
+            <tr style="font-weight:700"><td colspan="2">加权总分</td><td style="color:var(--accent2)">45.5</td><td>24.5</td><td style="color:var(--accent3)">46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box" style="margin-top:16px">
+        <h4>结论：A+C 组合策略</h4>
+        <p>A是手段，C是终局。用A验证模型，用C实现杠杆。B「认知加速高中」市场过窄，不作为主利基，但"加速"理念可融入A/C。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h4>⚠️ 政策表述红线</h4>
+    <div class="table-wrap" style="margin-top:12px; border:none">
+      <table>
+        <thead><tr><th>❌ 敏感表述</th><th>✅ 安全表述</th></tr></thead>
+        <tbody>
+          <tr><td>AI替代教师</td><td>AI辅助个性化教学</td></tr>
+          <tr><td>AI率90%</td><td>AI赋能教学效率提升</td></tr>
+          <tr><td>极大减少教职工</td><td>教师转型为学习导师</td></tr>
+          <tr><td>自助完成学业</td><td>自适应学习系统</td></tr>
+          <tr><td>一人公司办学</td><td>系统化办学方案</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Value Proposition -->
+<section id="value">
+<div class="container">
+  <div class="section-tag">阶段03 · 价值主张</div>
+  <h2 class="section-title">「第三选择」—— 为谁解决什么</h2>
+  <p class="section-subtitle">比重点高中更个性化，比差民办更高质量。</p>
+
+  <div class="two-col">
+    <div>
+      <h3 style="margin-bottom:16px"><span class="tag tag-blue">B2C</span> 中考分流家庭</h3>
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="color:var(--red); font-size:0.85rem; margin-bottom:8px">核心痛点</h4>
+        <p>好学校进不去，差学校不敢去，孩子被卡在中间无路可走。没有好选项、师资差、一刀切教学、对民办高中不信任。</p>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="color:var(--green); font-size:0.85rem; margin-bottom:8px">核心收益</h4>
+        <p>孩子被"看见"——不是流水线上的一个学号，而是有专属学习路径的独立个体。升学保障、个性化关注、可感知进步、数据透明。</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent2); font-size:0.85rem; margin-bottom:8px">核心方案</h4>
+        <p>AI自适应系统让每个学生按自己节奏完成学业 + 教师转型学习导师1:20 + 家长端数据看板实时可查。</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px"><span class="tag tag-purple">B2B</span> 办学方</h3>
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="color:var(--red); font-size:0.85rem; margin-bottom:8px">核心痛点</h4>
+        <p>想办好事但力不从心——有人没钱（教育局），有钱没技术（投资方），有学校没方法（民办高中）。招不到好老师，AI是趋势但不会做。</p>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="color:var(--green); font-size:0.85rem; margin-bottom:8px">核心收益</h4>
+        <p>得到一套"开箱即用"的AI高中办学系统——不用自己摸索，照着做就行。可复制、可验证、合规有保障。</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent2); font-size:0.85rem; margin-bottom:8px">核心方案</h4>
+        <p>L1课程授权 → L2课程+平台 → L3全套系统+督导，分级输出，交钥匙方案。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote" style="margin-top:32px">
+    "交付AI高中的办学能力——先办一所样板校证明效果，再输出全套运营系统，让任何地方都能办出一所教学质量不依赖名师的现代化高中。"
+  </div>
+</div>
+</section>
+
+<!-- Product -->
+<section id="product">
+<div class="container">
+  <div class="section-tag">阶段04 · AI产品体系</div>
+  <h2 class="section-title">12个AI产品模块</h2>
+  <p class="section-subtitle">每个模块具体到技术团队拿到就能评估可行性。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th><th>模块名称</th><th>核心功能</th><th>开发成本</th><th>年运营</th><th>难度</th><th>核心度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>M1</td><td><strong>AI自适应学习引擎</strong></td>
+          <td>学情诊断 + 学习路径生成 + 动态难度调整 + 掌握度追踪</td>
+          <td>300-500万</td><td>40-60万</td><td><span class="tag tag-red">高</span></td><td class="stars">★★★★★</td>
+        </tr>
+        <tr>
+          <td>M2</td><td><strong>AI课程内容生成</strong></td>
+          <td>数字人视频课 + 互动课件 + 题库生成 + 错题变式</td>
+          <td>200-350万</td><td>80-150万</td><td><span class="tag tag-yellow">中</span></td><td class="stars">★★★★★</td>
+        </tr>
+        <tr>
+          <td>M3</td><td>AI作业批改与反馈</td>
+          <td>客观题自动 + 主观题AI辅助 + 个性化反馈 + 数据回流M1</td>
+          <td>100-200万</td><td>30-50万</td><td><span class="tag tag-orange">中高</span></td><td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>M4</td><td>AI考试评测与分析</td>
+          <td>智能组卷 + 在线考试 + 多维分析 + 高考模拟预测</td>
+          <td>80-150万</td><td>20-30万</td><td><span class="tag tag-yellow">中</span></td><td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>M5</td><td><strong>AI学习陪伴助手</strong></td>
+          <td>苏格拉底式即时答疑 + 学习计划 + 错题本 + 情绪鼓励</td>
+          <td>150-250万</td><td>50-80万</td><td><span class="tag tag-orange">中高</span></td><td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>M6</td><td>AI选科规划</td>
+          <td>兴趣+能力测评 → 20种选科组合匹配 → 大学专业映射</td>
+          <td>40-80万</td><td>10-15万</td><td><span class="tag tag-green">低中</span></td><td class="stars">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>M7</td><td>AI升学路径规划</td>
+          <td>多通道规划（高考/强基/综评/艺体）→ 目标院校匹配</td>
+          <td>30-60万</td><td>8-12万</td><td><span class="tag tag-green">低</span></td><td class="stars">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>M8</td><td>学校运营管理系统</td>
+          <td>智能排课（走班）+ 考勤 + 学生档案 + 教师工作台</td>
+          <td>150-250万</td><td>20-30万</td><td><span class="tag tag-yellow">中</span></td><td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>M9</td><td>AI心理预警</td>
+          <td>行为异常检测 + 问卷筛查 + 分级预警（绿/黄/红）</td>
+          <td>60-120万</td><td>10-15万</td><td><span class="tag tag-yellow">中</span></td><td class="stars">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>M10</td><td>家长端数据看板</td>
+          <td>周学习报告 + 月成长报告 + 即时通知 + 导师沟通</td>
+          <td>50-80万</td><td>8-12万</td><td><span class="tag tag-green">低</span></td><td class="stars">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>M11</td><td>AI教师辅助系统</td>
+          <td>备课助手 + 教研支持 + 学生画像 + 批改辅助</td>
+          <td>60-100万</td><td>15-20万</td><td><span class="tag tag-green">低中</span></td><td class="stars">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>M12</td><td>硬件终端方案</td>
+          <td>学生教育平板 + 智能教室 + Wi-Fi 6 + MDM管控</td>
+          <td>选型集成</td><td>20-30万</td><td><span class="tag tag-green">低</span></td><td class="stars">★★★★☆</td>
+        </tr>
+        <tr style="font-weight:700; background:rgba(108,92,231,0.08)">
+          <td></td><td>合计</td><td></td>
+          <td>1220-2140万</td><td>311-504万/年</td><td></td><td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:40px 0 16px; color:var(--accent2)">分级产品线</h3>
+  <div class="card-grid">
+    <div class="card" style="border-left:4px solid var(--blue)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">L1 轻量版</h3>
+        <span class="tag tag-blue">静态内容</span>
+      </div>
+      <p style="margin-bottom:12px">AI课程授权：9科视频课 + 题库 + 课件 + 教师培训</p>
+      <p style="font-size:0.85rem"><strong>定价</strong>：30万/年 + 200元/人/年<br><strong>客户</strong>：已有高中升级内容<br><strong>年营收预估</strong>：300万/年（10校）</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--accent2)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">L2 标准版</h3>
+        <span class="tag tag-purple">动态平台</span>
+      </div>
+      <p style="margin-bottom:12px">10个模块：自适应学习 + 内容 + 批改 + 考试 + 陪伴 + 选科 + 运营 + 家长看板</p>
+      <p style="font-size:0.85rem"><strong>定价</strong>：100万/年 + 500元/人/年 + 50万部署<br><strong>客户</strong>：民办高中/教育局<br><strong>年营收预估</strong>：625万/年（5校）</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--accent3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">L3 全套版</h3>
+        <span class="tag tag-green">办学能力</span>
+      </div>
+      <p style="margin-bottom:12px">12模块全功能 + 审批SOP + 筹建支持 + 品牌授权 + 督导巡检</p>
+      <p style="font-size:0.85rem"><strong>定价</strong>：300-500万授权 + 150-200万/年<br><strong>客户</strong>：新办高中/投资方/教育局<br><strong>年营收预估</strong>：首年1200万 + 525万/年/校</p>
+    </div>
+  </div>
+
+  <h3 style="margin:40px 0 16px; color:var(--accent2)">五层技术架构</h3>
+  <div class="arch-box">
+    <div class="arch-layer">
+      <div class="arch-layer-title">前端应用层</div>
+      <div class="arch-items">
+        <span class="arch-item">学生端App (Flutter)</span>
+        <span class="arch-item">教师端App (Vue3)</span>
+        <span class="arch-item">家长端 (微信小程序)</span>
+        <span class="arch-item">管理端Web (Vue3)</span>
+        <span class="arch-item">API Gateway (Kong/APISIX)</span>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-title">业务服务层</div>
+      <div class="arch-items">
+        <span class="arch-item">学习服务 (M1/M5)</span>
+        <span class="arch-item">教学管理 (M3/M4/M11)</span>
+        <span class="arch-item">运营管理 (M8/M9)</span>
+        <span class="arch-item">消息总线 (RabbitMQ/Kafka)</span>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-title">AI能力层</div>
+      <div class="arch-items">
+        <span class="arch-item">DeepSeek-V3 (API)</span>
+        <span class="arch-item">Qwen2.5-72B (自部署教育微调)</span>
+        <span class="arch-item">Qwen2.5-14B (自部署低延迟)</span>
+        <span class="arch-item">RAG (Milvus+LangChain)</span>
+        <span class="arch-item">规则引擎 (Drools/自研)</span>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-title">数据层</div>
+      <div class="arch-items">
+        <span class="arch-item">知识图谱 (Neo4j) 5000+知识点</span>
+        <span class="arch-item">学情数据 (ClickHouse)</span>
+        <span class="arch-item">内容资源 (MinIO+MySQL)</span>
+        <span class="arch-item">运营数据 (PostgreSQL+Redis)</span>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-title">硬件层</div>
+      <div class="arch-items">
+        <span class="arch-item">学生教育平板 12寸+手写笔</span>
+        <span class="arch-item">智能教室 86寸大屏+摄像头</span>
+        <span class="arch-item">Wi-Fi 6 1Gbps全校覆盖</span>
+        <span class="arch-item">GPU推理集群 A100×4</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--accent2)">技术团队配置</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>角色</th><th>人数</th><th>年薪预估</th></tr></thead>
+      <tbody>
+        <tr><td>AI算法工程师</td><td>2-3人</td><td>60-100万/人</td></tr>
+        <tr><td>LLM应用工程师</td><td>2人</td><td>50-80万/人</td></tr>
+        <tr><td>后端工程师</td><td>3-4人</td><td>40-60万/人</td></tr>
+        <tr><td>前端工程师</td><td>2人</td><td>40-60万/人</td></tr>
+        <tr><td>教育内容专家</td><td>3-4人</td><td>25-40万/人</td></tr>
+        <tr><td>产品经理</td><td>1人</td><td>40-60万/人</td></tr>
+        <tr><td>DevOps</td><td>1人</td><td>40-60万/人</td></tr>
+        <tr style="font-weight:700"><td>合计</td><td>14-17人（开发期）→ 8-10人（稳态）</td><td>年人力 600-1000万</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.85rem; color:var(--fg2); margin-top:8px">* 策略：开发期前重后轻，AI工程师老同学任CTO统筹架构 *</p>
+</div>
+</section>
+
+<!-- Business Model -->
+<section id="business">
+<div class="container">
+  <div class="section-tag">阶段04 · 商业模式</div>
+  <h2 class="section-title">成本与收入</h2>
+
+  <h3 style="margin-bottom:16px; color:var(--accent2)">样板校首年成本</h3>
+  <div class="metrics-row">
+    <div class="metric"><div class="value">800-1400万</div><div class="label">AI系统开发</div></div>
+    <div class="metric"><div class="value">600-800万</div><div class="label">技术团队人力</div></div>
+    <div class="metric"><div class="value">500-1000万</div><div class="label">场地+装修</div></div>
+    <div class="metric"><div class="value">230-280万</div><div class="label">硬件终端</div></div>
+    <div class="metric"><div class="value">300-400万</div><div class="label">教师/导师</div></div>
+    <div class="metric"><div class="value" style="font-size:1.3rem">2830-4330万</div><div class="label">首年总投入</div></div>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--accent2)">收入预测</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时间</th><th>B2C收入</th><th>B2B收入</th><th>合计</th></tr></thead>
+      <tbody>
+        <tr><td>第1年（样板校）</td><td>714-1500万</td><td>0</td><td>714-1500万</td></tr>
+        <tr><td>第2年（首批B2B）</td><td>1200-2000万</td><td>500-1000万</td><td>1700-3000万</td></tr>
+        <tr><td>第3年（规模化）</td><td>1500-2500万</td><td>2000-3400万</td><td>3500-5900万</td></tr>
+        <tr style="font-weight:700"><td>第5年</td><td>2000-3000万</td><td>5000-8000万</td><td>7000-11000万</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--red)">5大高风险假设</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>假设</th><th>不确定度</th><th>影响面</th><th>验证优先级</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td>AI自适应学习效果可比传统教学</td><td><span class="tag tag-red">高</span></td><td>B2C+B2B</td><td><span class="stars">★★★★★</span> 立即验证</td></tr>
+        <tr><td>H2</td><td>家长愿为AI教育付费3-5万/年</td><td><span class="tag tag-orange">中高</span></td><td>B2C</td><td><span class="stars">★★★★★</span> 立即验证</td></tr>
+        <tr><td>H3</td><td>教育厅审批师生比1:30-1:40</td><td><span class="tag tag-red">高</span></td><td>全局</td><td><span class="stars">★★★★☆</span> 尽早沟通</td></tr>
+        <tr><td>H4</td><td>AI系统24个月可商用</td><td><span class="tag tag-yellow">中</span></td><td>运营</td><td><span class="stars">★★★☆☆</span> 里程碑跟踪</td></tr>
+        <tr><td>H5</td><td>学校愿为AI办学系统付费</td><td><span class="tag tag-yellow">中</span></td><td>B2B</td><td><span class="stars">★★★☆☆</span> 6个月后验证</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="highlight-box">
+    <h4>核心策略：先保命，再求发展</h4>
+    <p>H1/H2/H3 是「做不做得下去」——错了项目终止。H4/H5 是「做多大」——错了可以调整。验证顺序：先H1/H2（8周Sprint），并行H3（审批沟通），后H4/H5。</p>
+  </div>
+</div>
+</section>
+
+<!-- MVP -->
+<section id="mvp">
+<div class="container">
+  <div class="section-tag">阶段06 · MVP验证</div>
+  <h2 class="section-title">Sprint轻量原型验证</h2>
+  <p class="section-subtitle">用不到50万的验证成本，保护5000万-1亿的投资决策。这是不到1%的保险费。</p>
+
+  <div class="sprint-timeline">
+    <div class="sprint-card">
+      <div class="week">第1-2周</div>
+      <div class="name">Sprint 1</div>
+      <div class="desc">DeepSeek+猿题库搭最小原型<br>20人×3天<br>验证：AI能不能生成学习路径</div>
+      <div class="cost">2-3万</div>
+    </div>
+    <div class="sprint-card">
+      <div class="week">第3-4周</div>
+      <div class="name">Sprint 2</div>
+      <div class="desc">加内容讲解模块M2最小版<br>20人×5天<br>验证：AI讲题能不能听懂</div>
+      <div class="cost">2-3万</div>
+    </div>
+    <div class="sprint-card">
+      <div class="week">第5-6周</div>
+      <div class="name">Sprint 3</div>
+      <div class="desc">家长开放日+AI学习报告<br>20个家庭<br>验证：家长愿不愿意付费</div>
+      <div class="cost">1-2万</div>
+    </div>
+    <div class="sprint-card">
+      <div class="week">第7-8周</div>
+      <div class="name">Sprint 4</div>
+      <div class="desc">扩大50人×2周<br>数学AI占50%<br>验证：效果能不能持续</div>
+      <div class="cost">5-8万</div>
+    </div>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--accent2)">4个Go/No-Go决策点</h3>
+  <div class="decision-grid">
+    <div class="decision-card" style="border-left-color: var(--accent3)">
+      <div class="when">第4周</div>
+      <h4>决策 #1</h4>
+      <div class="question">AI效果行不行？</div>
+      <p style="font-size:0.85rem; color:var(--fg2); margin-top:8px">S1+S2完成后判定。路径生成率≥80%+学生日均使用≥2h → 继续</p>
+    </div>
+    <div class="decision-card" style="border-left-color: var(--yellow)">
+      <div class="when">第6周</div>
+      <h4>决策 #2</h4>
+      <div class="question">家长买不买单？</div>
+      <p style="font-size:0.85rem; color:var(--fg2); margin-top:8px">S3开放日。≥50%家长愿意付费+≥8个意向金 → 继续</p>
+    </div>
+    <div class="decision-card" style="border-left-color: var(--orange)">
+      <div class="when">第8周</div>
+      <h4>决策 #3</h4>
+      <div class="question">效果能不能持续？</div>
+      <p style="font-size:0.85rem; color:var(--fg2); margin-top:8px">S4完成后。AI组≥传统组+日活≥80% → 全力推进</p>
+    </div>
+    <div class="decision-card" style="border-left-color: var(--red)">
+      <div class="when">第12周</div>
+      <h4>决策 #4</h4>
+      <div class="question">审批+市场综合判定</div>
+      <p style="font-size:0.85rem; color:var(--fg2); margin-top:8px">审批有空间+B2B初判积极 → 加速</p>
+    </div>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--accent2)">并行：审批预沟通</h3>
+  <div class="card">
+    <p>与Sprint 1-4并行推进，通过副局长关系安排非正式政策座谈。核心目标：了解师生比政策底线（1:30是否可行）、AI辅助教学在审批中如何认定。<strong>成本：3万</strong></p>
+    <p style="margin-top:8px; font-size:0.85rem; color:var(--fg2)">Plan B：若必须≤1:15，首年按传统师生比+AI辅助运营，第二年基于数据申请调整。</p>
+  </div>
+
+  <h3 style="margin:32px 0 16px; color:var(--accent2)">后置验证</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>EXP-4：首学期深度验证</h4>
+      <p>200-250名学生真实学期运营，验证H1完整效果。数学AI占70%，英语50%，理化30%，语文10%。<br><strong>增量成本</strong>：20万</p>
+    </div>
+    <div class="card">
+      <h4>EXP-5：B2B意向探测</h4>
+      <p>样板校运营6个月后，邀请10-15所潜在客户参观，测试付费意愿和决策周期。<br><strong>增量成本</strong>：8万</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:24px">
+    <h4>MVP验证总成本：41-47万</h4>
+    <p>Sprint验证（10-16万）+ 审批沟通（3万）+ 首学期增量（20万）+ B2B探测（8万）= 不到1%的首年投资。<br>
+    <strong>ROI = 10倍以上</strong>——任一假设失败场景下，验证成本可避免的损失是数百万到千万级。</p>
+  </div>
+</div>
+</section>
+
+<!-- Conversion -->
+<section id="conversion">
+<div class="container">
+  <div class="section-tag">阶段07 · 转化闭环</div>
+  <h2 class="section-title">转化不是"卖"，是"让对的人自己走过来"</h2>
+  <p class="section-subtitle">最大转化资产不是广告预算，是15年品牌信任+5000人私域+K-9生源管道。</p>
+
+  <h3 style="margin-bottom:16px; color:var(--accent2)">B2C转化漏斗</h3>
+  <div class="funnel">
+    <div class="funnel-step">
+      <div class="funnel-bar" style="width:100%; background: linear-gradient(90deg, var(--accent), var(--accent3))">1.65万人触达</div>
+      <div class="funnel-label">私域6000 + K-9内部500 + 公域10000</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar" style="width:55%; background: linear-gradient(90deg, var(--accent), var(--accent2))">310人开放日</div>
+      <div class="funnel-label">到场率 ~40%</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar" style="width:30%; background: linear-gradient(90deg, var(--accent2), var(--yellow))">135人意向金</div>
+      <div class="funnel-label">2000元锁定名额（可退）</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar" style="width:22%; background: linear-gradient(90deg, var(--green), var(--accent3))">102人正式签约</div>
+      <div class="funnel-label">保守80-120人</div>
+    </div>
+  </div>
+
+  <h3 style="margin:24px 0 16px; color:var(--accent2)">Sprint即转化——验证与转化一体</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时间</th><th>Sprint验证</th><th>转化动作</th><th>关系</th></tr></thead>
+      <tbody>
+        <tr><td>第1-2周</td><td>S1：20人AI学习原型</td><td>私域"Sprint招募令"→触达激活</td><td>验证即触达</td></tr>
+        <tr><td>第3-4周</td><td>S2：加讲解模块</td><td>视频号连载实况→公域扩散</td><td>Sprint过程=内容素材</td></tr>
+        <tr><td>第5-6周</td><td>S3：家长开放日</td><td>★核心转化节点：意向金</td><td>验证H2+完成转化</td></tr>
+        <tr><td>第7-8周</td><td>S4：50人扩大验证</td><td>意向金加速+正式招生启动</td><td>S4数据→招生简章</td></tr>
+        <tr><td>第9-12周</td><td>复盘+审批推进</td><td>正式招生简章发布+签约</td><td>数据→信心</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:24px 0 16px; color:var(--accent2)">定价策略</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>批次</th><th>定价</th><th>附加权益</th><th>目标</th></tr></thead>
+      <tbody>
+        <tr><td>早鸟批（开放日-第8周）</td><td><strong>3万/年</strong></td><td>意向金2000抵5000 + 免费AI诊断</td><td>80人</td></tr>
+        <tr><td>正式批（第9-16周）</td><td>3.5万/年</td><td>标准权益</td><td>80人</td></tr>
+        <tr><td>补录批（第17-20周）</td><td>3.8万/年</td><td>标准权益</td><td>40人</td></tr>
+        <tr><td>次年常规价</td><td>4-5万/年</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:24px 0 16px; color:var(--accent2)">B2B转化路径</h3>
+  <div class="card">
+    <p><strong>节奏</strong>：0-6月不做B2B → 6-12月意向收集 → 12-18月首批签约（L1试点）→ 18-36月规模化（L2/L3）</p>
+    <p style="margin-top:8px"><strong>核心逻辑</strong>：样板校是最好的销售工具。参访 → 闭门座谈 → L1试点（10-30万）→ L2/L3正式（100-500万）</p>
+    <p style="margin-top:8px"><strong>B2B首年目标</strong>：1-2个L1试点 + 1个L2签约 = 100-200万</p>
+  </div>
+
+  <div class="metrics-row" style="margin-top:24px">
+    <div class="metric"><div class="value" style="font-size:1.2rem">25-42.5万</div><div class="label">转化总成本</div></div>
+    <div class="metric"><div class="value" style="font-size:1.2rem">0.9%</div><div class="label">占首年投入比例</div></div>
+    <div class="metric"><div class="value" style="font-size:1.2rem">≤3000元</div><div class="label">单生获客成本</div></div>
+  </div>
+</div>
+</section>
+
+<!-- Roadmap -->
+<section id="roadmap">
+<div class="container">
+  <div class="section-tag">开发路线图</div>
+  <h2 class="section-title">从0到规模化</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>Month 0-3：MVP验证期</h4>
+      <p>4个Sprint轻量原型（8周）+ 审批预沟通（4-6周），总成本10-16万。Go/No-Go决策：AI效果行不行？家长买不买单？</p>
+    </div>
+    <div class="timeline-item">
+      <h4>Month 3-6：M1基础版开发</h4>
+      <p>自研AI自适应学习引擎基础版（诊断+路径规划）。Sprint产出直接进入正式开发。50名学生内测，诊断准确率≥80%。</p>
+    </div>
+    <div class="timeline-item">
+      <h4>Month 6-12：样板校可用</h4>
+      <p>M1+M2+M3核心模块上线，M4+M5+M6开发中。样板校200学生日常使用。首学期运营验证。</p>
+    </div>
+    <div class="timeline-item">
+      <h4>Month 12-18：B2B可输出L2</h4>
+      <p>系统稳定运行6个月，第三方学校可部署。M7+M9+M11高级版完成。首批B2B客户签约。</p>
+    </div>
+    <div class="timeline-item">
+      <h4>Month 18-24：B2B可输出L3</h4>
+      <p>全功能+审批SOP+品牌授权包完整。AI高中操作系统1.0发布。规模化复制启动。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:32px">
+    <h4>三个关键里程碑</h4>
+    <p>
+      <strong>MS-1（M3）</strong>：M1基础版可用 → Sprint 1-4产出可直接接入<br>
+      <strong>MS-2（M6）</strong>：M1+M2可用 → 50人验证通过<br>
+      <strong>MS-3（M12）</strong>：样板校可用 → 200学生日常使用无重大故障
+    </p>
+    <p style="margin-top:8px; color:var(--red)"><strong>关键止损</strong>：M12时M1基础版仍不可用 → 立即采购第三方自适应学习平台（如松鼠AI/洋葱学园企业版）替代自研。</p>
+  </div>
+
+  <div class="highlight-box">
+    <h4>最可能的3种结局</h4>
+    <p>
+      🟢 <strong>全面通过（30-40%）</strong>：AI有效、家长买单、审批通过 → 全力推进A+C<br>
+      🟡 <strong>部分通过（40-50%）</strong>：AI有效但需调、家长买单但价需降、审批有条件 → 调整后推进<br>
+      🔴 <strong>核心失败（10-20%）</strong>：AI效果不行或家长不买单 → 退回传统教学+AI辅助模式
+    </p>
+    <p style="margin-top:8px"><strong>最可能结局是🟡</strong>——MVP验证的价值：用41万找到「需要调整什么」，而不是用3000万发现「这条路走不通」。</p>
+  </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+  <p>AI高中商业计划书 · 基于OPC一人企业方法论第二版 · 2026年5月</p>
+  <p style="margin-top:8px; font-size:12px; color:var(--fg2)">本文件包含商业敏感信息，仅供合伙人评审使用</p>
+</div>
+</footer>
+
+<script>
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 100;
+    if (window.scrollY >= top) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
